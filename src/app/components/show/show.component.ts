@@ -56,7 +56,21 @@ import { pressPop, springIn } from '../../utils/motion';
 
         <!-- DATE + FILTER BAR -->
         <section class="controls-shell" id="schedule-section">
-          <!-- Date Selector (hidden in "週間スケジュール表" mode; the table spans all 7 days) -->
+          <!-- View Mode Toggle -->
+          <div class="view-mode-toggle">
+            <mat-button-toggle-group [value]="viewMode" (change)="setViewMode($event.value)" aria-label="表示モード">
+              <mat-button-toggle value="byTime">
+                <mat-icon>schedule</mat-icon>
+                <span>時刻順</span>
+              </mat-button-toggle>
+              <mat-button-toggle value="byTable">
+                <mat-icon>grid_on</mat-icon>
+                <span>表で見る</span>
+              </mat-button-toggle>
+            </mat-button-toggle-group>
+          </div>
+
+          <!-- Date Selector (after display method; hidden in table mode — table spans all 7 days) -->
           <div class="date-selector" *ngIf="next7Days.length > 0 && viewMode !== 'byTable'">
             <button *ngFor="let date of next7Days"
                     class="date-chip"
@@ -67,26 +81,8 @@ import { pressPop, springIn } from '../../utils/motion';
             </button>
           </div>
 
-          <!-- View Mode Toggle -->
-          <div class="view-mode-toggle">
-            <mat-button-toggle-group [value]="viewMode" (change)="setViewMode($event.value)" aria-label="表示モード">
-              <mat-button-toggle value="byTime">
-                <mat-icon>schedule</mat-icon>
-                <span>時刻順</span>
-              </mat-button-toggle>
-              <mat-button-toggle value="byShow">
-                <mat-icon>view_agenda</mat-icon>
-                <span>ショー別</span>
-              </mat-button-toggle>
-              <mat-button-toggle value="byTable">
-                <mat-icon>grid_on</mat-icon>
-                <span>表で見る</span>
-              </mat-button-toggle>
-            </mat-button-toggle-group>
-          </div>
-
-          <!-- Show Name Filters (Multiple Selection) -->
-          <div class="filters">
+          <!-- Show Name Filters (hidden in table mode) -->
+          <div class="filters" *ngIf="viewMode !== 'byTable'">
             <mat-chip-set aria-label="Show name filters (multiple selection)">
               <mat-chip-option [selected]="selectedShowNames.length === 0"
                                (click)="onChipTap($event); setShowFilter('all')">
@@ -120,7 +116,7 @@ import { pressPop, springIn } from '../../utils/motion';
           <button mat-stroked-button color="primary" (click)="loadShows()">リトライ</button>
         </section>
 
-        <!-- EMPTY STATE (byTime / byShow only — table mode handles its own "no data") -->
+        <!-- EMPTY STATE (byTime only — table mode handles its own "no data") -->
         <section *ngIf="!loading && !error && viewMode !== 'byTable' && filteredShows.length === 0 && next7Days.length > 0"
                  class="state-card empty-card">
           <mat-icon class="state-icon">event_busy</mat-icon>
@@ -139,7 +135,7 @@ import { pressPop, springIn } from '../../utils/motion';
               </h2>
             </div>
             <span class="day-header-count">
-              {{ viewMode === 'byShow' ? groupedShows.length + '演目' : filteredShows.length + '公演' }}
+              {{ filteredShows.length }}公演
             </span>
           </div>
 
@@ -183,11 +179,16 @@ import { pressPop, springIn } from '../../utils/motion';
                        [style.background]="'linear-gradient(135deg, ' + showColors[ev.show.title] + '15, ' + showColors[ev.show.title] + '08)'">
                 <div class="planner-event-head">
                   <span class="planner-event-time">{{ ev.show.time }}</span>
+                  @if (ev.short) {
+                    <span class="planner-event-title">{{ ev.show.title }}</span>
+                  }
                   @if (showDurations[ev.show.title]) {
                     <span class="planner-event-duration">{{ showDurations[ev.show.title] }}分</span>
                   }
                 </div>
-                <div class="planner-event-title">{{ ev.show.title }}</div>
+                @if (!ev.short) {
+                  <div class="planner-event-title">{{ ev.show.title }}</div>
+                }
                 @if (showEmojis[ev.show.title]) {
                   <span class="show-emoji" aria-hidden="true">{{ showEmojis[ev.show.title] }}</span>
                 }
@@ -216,11 +217,16 @@ import { pressPop, springIn } from '../../utils/motion';
                              [style.background]="'linear-gradient(135deg, ' + showColors[ev.show.title] + '15, ' + showColors[ev.show.title] + '08)'">
                       <div class="planner-event-head">
                         <span class="planner-event-time">{{ ev.show.time }}</span>
+                        @if (ev.short) {
+                          <span class="planner-event-title">{{ ev.show.title }}</span>
+                        }
                         @if (showDurations[ev.show.title]) {
                           <span class="planner-event-duration">{{ showDurations[ev.show.title] }}分</span>
                         }
                       </div>
-                      <div class="planner-event-title">{{ ev.show.title }}</div>
+                      @if (!ev.short) {
+                        <div class="planner-event-title">{{ ev.show.title }}</div>
+                      }
                       @if (showEmojis[ev.show.title]) {
                         <span class="show-emoji" aria-hidden="true">{{ showEmojis[ev.show.title] }}</span>
                       }
@@ -233,44 +239,6 @@ import { pressPop, springIn } from '../../utils/motion';
                 </div>
               </div>
             </div>
-          </div>
-
-          <!-- BY SHOW (grouped) -->
-          <div class="shows-grid" *ngIf="viewMode === 'byShow'">
-            <article #cardRef
-                     *ngFor="let group of groupedShows; let idx = index"
-                     class="show-card"
-                     [ngClass]="group.type"
-                     [style.border-left-color]="showColors[group.title]"
-                     [style.background]="'linear-gradient(135deg, ' + showColors[group.title] + '15, ' + showColors[group.title] + '08)'">
-
-              <div class="show-card-top">
-                <div class="badge-group">
-                  <span class="pill pill-main" *ngIf="group.section">
-                    {{ group.section }}
-                  </span>
-                  <span class="pill pill-subtle" *ngIf="showDurations[group.title]">
-                    {{ showDurations[group.title] }}分
-                  </span>
-                </div>
-                <span class="times-count">{{ group.times.length }}回</span>
-              </div>
-
-              <h3 class="show-title">{{ group.title }}</h3>
-
-              <p class="show-description" *ngIf="group.description">
-                {{ group.description }}
-              </p>
-
-              <div class="times-grid">
-                <span *ngFor="let t of group.times" class="time-chip">{{ t }}</span>
-              </div>
-
-              @if (showEmojis[group.title]) {
-                <span class="show-emoji" aria-hidden="true">{{ showEmojis[group.title] }}</span>
-              }
-
-            </article>
           </div>
 
           <!-- BY TABLE (weekly matrix) -->
@@ -1262,40 +1230,51 @@ import { pressPop, springIn } from '../../utils/motion';
       filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.15));
     }
 
-    /* Short events (≤ 15 min): the duration slot is too narrow for the title,
-       so let the title "bulge" out below the actual box as a floating callout. */
+    /* Short events (≤ 15 min): put the title inline to the right of the start time
+       so it still reads even when the block is too short for a stacked layout. */
     .planner-event.is-short {
-      overflow: visible;   /* allow the title bulge to escape the box height */
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      padding-top: 4px;
       padding-bottom: 4px;
       z-index: 2;
     }
 
-    .planner-event.is-short .planner-event-title {
-      position: absolute;
-      left: -2px;
-      top: 100%;
-      max-width: calc(100% + 4px);
-      margin-top: 3px;
-      padding: 3px 8px 3px 10px;
-      background: #fff;
-      border-left: 3px solid;
-      border-left-color: inherit;
-      border-radius: 0 8px 8px 4px;
-      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(229, 231, 235, 0.85);
-      font-size: 0.72rem;
-      line-height: 1.2;
-      -webkit-line-clamp: 2;
-      padding-right: 22px;
-      z-index: 3;
+    .planner-event.is-short .planner-event-head {
+      width: 100%;
+      margin-bottom: 0;
+      gap: 8px;
+      min-width: 0;
     }
 
-    /* Move the emoji into the bulge so it stays visually attached to the title */
+    .planner-event.is-short .planner-event-time {
+      flex-shrink: 0;
+    }
+
+    .planner-event.is-short .planner-event-title {
+      flex: 1;
+      min-width: 0;
+      margin: 0;
+      padding-right: 18px;
+      font-size: 0.72rem;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: block;
+      -webkit-line-clamp: unset;
+      -webkit-box-orient: unset;
+    }
+
+    .planner-event.is-short .planner-event-duration {
+      flex-shrink: 0;
+    }
+
     .planner-event.is-short .show-emoji {
-      top: 100%;
-      bottom: auto;
+      bottom: 2px;
       right: 4px;
-      margin-top: 6px;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
     }
 
     /* SHOW EMOJI INDICATOR */
@@ -1780,8 +1759,7 @@ export class ShowComponent implements OnInit, OnDestroy, AfterViewInit {
 
   shows: ShowsByDate = {};
   filteredShows: Show[] = [];
-  groupedShows: { title: string; times: string[]; section: string; description: string; type: ShowType; date: Date }[] = [];
-  viewMode: 'byTime' | 'byShow' | 'byTable' = 'byTime';
+  viewMode: 'byTime' | 'byTable' = 'byTime';
 
   /** Weekly matrix (7 days from tomorrow) view-model for "表で見る". */
   tableHeaderDays: {
@@ -1815,15 +1793,15 @@ export class ShowComponent implements OnInit, OnDestroy, AfterViewInit {
 
   /** Planner (時刻順) time-axis config */
   private readonly PLANNER_START_MIN = 8 * 60;   // 08:00
-  private readonly PLANNER_END_MIN = 23 * 60 + 30; // 23:30
+  private readonly PLANNER_END_MIN = 23 * 60 + 55; // 23:55
   private readonly PX_PER_MIN = 2.5;
   private readonly DEFAULT_DURATION_MIN = 15;
 
-  /** Duration threshold (min) below which a planner event gets the "bulge" style */
+  /** Duration threshold (min) below which a planner event puts the title beside the start time */
   private readonly SHORT_EVENT_MAX_MIN = 15;
-  /** Boundaries beyond which empty hours are collapsed */
-  private readonly CORE_START_MIN = 10 * 60;   // 10:00 — always visible
-  private readonly CORE_END_MIN   = 22 * 60;   // 22:00 — always visible
+  /** Core hours always shown; 10:00–11:00 and 21:00–23:55 only expand when shows exist there */
+  private readonly CORE_START_MIN = 11 * 60;   // 11:00 — always visible
+  private readonly CORE_END_MIN   = 21 * 60;   // 21:00 — always visible
 
   plannerHourLabels: { label: string; top: number }[] = [];
   plannerHeightPx = 0;
@@ -2095,7 +2073,7 @@ export class ShowComponent implements OnInit, OnDestroy, AfterViewInit {
     return this.selectedShowNames.includes(showName);
   }
 
-  setViewMode(mode: 'byTime' | 'byShow' | 'byTable'): void {
+  setViewMode(mode: 'byTime' | 'byTable'): void {
     if (!mode) return;
     this.viewMode = mode;
     if (mode === 'byTable') {
@@ -2134,9 +2112,9 @@ export class ShowComponent implements OnInit, OnDestroy, AfterViewInit {
       .sort((a, b) => a.start - b.start);
 
     // Compute the visible time range.
-    // Rule: 10:00–22:00 is always shown. 08:00–10:00 and 22:00–23:30 collapse
-    // when no show falls into them. Expand backward/forward hour-by-hour to
-    // fully cover any early/late shows.
+    // Rule: 11:00–21:00 is always shown. 10:00–11:00 and 21:00–23:55 collapse
+    // when no show falls into them. Expand backward/forward to cover any
+    // early/late shows (including before 10:00).
     let visibleStart = this.CORE_START_MIN;
     let visibleEnd = this.CORE_END_MIN;
     for (const it of items) {
@@ -2145,13 +2123,13 @@ export class ShowComponent implements OnInit, OnDestroy, AfterViewInit {
         visibleStart = Math.max(this.PLANNER_START_MIN, Math.floor(it.start / 60) * 60);
       }
       if (it.end > visibleEnd) {
-        // snap up: allow 23:30 as the terminal marker beyond 23:00
+        // snap up toward 23:55 when late shows exist
         const snapped = Math.min(this.PLANNER_END_MIN, Math.ceil(it.end / 30) * 30);
         visibleEnd = Math.max(visibleEnd, snapped);
       }
     }
 
-    // Hour labels within visible range. Include whole hours; add 23:30 tail
+    // Hour labels within visible range. Include whole hours; add a 23:55 tail
     // marker only if the visible range actually extends past 23:00.
     const labels: { label: string; top: number }[] = [];
     const firstHour = Math.ceil(visibleStart / 60);
@@ -2165,7 +2143,7 @@ export class ShowComponent implements OnInit, OnDestroy, AfterViewInit {
     }
     if (visibleEnd > 23 * 60) {
       labels.push({
-        label: '23:30',
+        label: '23:55',
         top: (this.PLANNER_END_MIN - visibleStart) * this.PX_PER_MIN
       });
     }
@@ -2193,8 +2171,8 @@ export class ShowComponent implements OnInit, OnDestroy, AfterViewInit {
     // Multi-event clusters become `plannerClusters`: each is a horizontally
     // scrollable carousel band positioned over the cluster's time range, so
     // only the affected part of the schedule moves when the user scrolls.
-    // Short events (≤ SHORT_EVENT_MAX_MIN) are flagged for the "bulge" style
-    // so the title has somewhere to render below the actual duration slot.
+    // Short events (≤ SHORT_EVENT_MAX_MIN) are flagged so the title renders
+    // inline to the right of the start time instead of stacked under it.
     const events: typeof this.plannerEvents = [];
     const plannerClusters: typeof this.plannerClusters = [];
 
@@ -2370,28 +2348,6 @@ export class ShowComponent implements OnInit, OnDestroy, AfterViewInit {
 
     showsForDay.sort((a: Show, b: Show) => a.time.localeCompare(b.time));
     this.filteredShows = showsForDay;
-
-    // Build grouped view: one entry per unique title, listing all its times sorted.
-    const groups = new Map<string, { title: string; times: string[]; section: string; description: string; type: ShowType; date: Date }>();
-    showsForDay.forEach(show => {
-      const existing = groups.get(show.title);
-      if (existing) {
-        existing.times.push(show.time);
-      } else {
-        groups.set(show.title, {
-          title: show.title,
-          times: [show.time],
-          section: show.section,
-          description: show.description,
-          type: show.type,
-          date: show.date
-        });
-      }
-    });
-    this.groupedShows = Array.from(groups.values()).map(g => ({
-      ...g,
-      times: g.times.slice().sort((a, b) => a.localeCompare(b))
-    }));
 
     this.buildPlanner();
   }
