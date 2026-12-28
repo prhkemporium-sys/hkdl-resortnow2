@@ -1,0 +1,122 @@
+/* ============================================================
+   Emporium HKDL — Shared Design Tokens v1.0
+   Structure: Muse Dash-style mobile UI reference
+   Palette:   Disney Store concept render (colour only)
+   Unofficial Emporium park-info chrome. Do not use official marks.
+   ============================================================ */
+
+:root {
+  /* ---------- Brand (store blues) ---------- */
+  --brand-navy: #004299;
+  --brand-navy-deep: #013589;
+  --brand-navy-mid: #003C92;
+  --brand-blue: #0085BE;
+  --brand-blue-alt: #0081BB;
+  --brand-cyan: #01A9D0;
+  --brand-cyan-alt: #02ADCB;
+  --brand-aqua: #4FC0D0;
+  --brand-aqua-soft: #92CACB;
+
+  /* ---------- Gold accents (sparse) ---------- */
+  --brand-gold: #D4AF37;
+  --brand-gold-light: #E1C66F;
+
+  /* ---------- Surfaces ---------- */
+  --surface: #FFFFFF;
+  --surface-warm: #F5F2EB;
+  --surface-mist: #E8F7FF;
+  --surface-ice: #F5FCFF;
+  --surface-neutral: #F0F0F0;
+
+  /* ---------- Text ---------- */
+  --ink: #00213C;
+  --ink-muted: #5A6B7A;
+  --on-brand: #FFFFFF;
+
+  /* ---------- Borders ---------- */
+  --border-soft: #D0D0D0;
+  --border-neutral: #E0E0E0;
+  --border-cool: #DCE0E3;
+
+  /* ---------- Focus ---------- */
+  --focus-ring: var(--brand-navy);
+
+  /* ---------- Emporium brand-mark only (optional) ---------- */
+  --emporium-mark-gradient: linear-gradient(90deg, #4914ff 0%, #00e21e 100%);
+
+  /* ---------- Typography ---------- */
+  --font-body: 'Zen Kaku Gothic New', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', system-ui, sans-serif;
+  --font-display: 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', 'Zen Kaku Gothic New', 'Hiragino Sans', sans-serif;
+  --font-hero-date: 'M PLUS Rounded 1c', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --text-hero-date: clamp(2.5rem, 11vw, 4.5rem);
+  --text-hero-weekday: clamp(1rem, 4vw, 1.5rem);
+  --text-display: clamp(1.75rem, 6vw, 2.5rem);
+  --text-title: clamp(1.25rem, 4.5vw, 1.5rem);
+  --text-subtitle: 1.125rem;
+  --text-body: 1rem;
+  --text-body-sm: 0.875rem;
+  --text-caption: 0.75rem;
+  --text-pill: 0.875rem;
+
+  /* ---------- Spacing (4px base, --emp- prefix avoids clash with Resort Now --space-*) ---------- */
+  --emp-space-0: 0;
+  --emp-space-1: 0.25rem;
+  --emp-space-2: 0.5rem;
+  --emp-space-3: 0.75rem;
+  --emp-space-4: 1rem;
+  --emp-space-5: 1.25rem;
+  --emp-space-6: 1.5rem;
+  --emp-space-8: 2rem;
+  --emp-space-10: 2.5rem;
+  --emp-space-12: 3rem;
+
+  /* ---------- Radius ---------- */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-sheet: 24px;
+  --radius-pill: 999px;
+
+  /* ---------- Layout ---------- */
+  --sheet-overlap: 24px;
+  --content-max: 960px;
+  --touch-target: 44px;
+
+  /* ---------- Shadows ---------- */
+  --shadow-card: 0 8px 24px rgb(0 66 153 / 0.08);
+  --shadow-sheet: 0 -8px 24px rgb(0 33 60 / 0.08);
+  --shadow-hint: 0 1px 8px rgb(0 66 153 / 0.22);
+
+  /* ---------- Motion ---------- */
+  --motion-fast: 180ms cubic-bezier(0.32, 0.72, 0, 1);
+  --motion-base: 280ms cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* ---------- Z-index ---------- */
+  --z-sticky: 200;
+  --z-fixed: 300;
+}
+
+/* ---------- Dark mode (Resort Now only; additive, does not override --color-*) ---------- */
+[data-theme='dark'] {
+  --surface: #1E1E1E;
+  --surface-warm: #1E1E1E;
+  --surface-mist: color-mix(in srgb, var(--brand-cyan) 14%, #1E1E1E);
+  --surface-ice: color-mix(in srgb, var(--brand-cyan) 8%, #1E1E1E);
+  --surface-neutral: #121212;
+  --ink: #E2E8F0;
+  --ink-muted: #A0AEC0;
+  --border-soft: #2D3748;
+  --border-neutral: #2D3748;
+  --focus-ring: var(--brand-aqua);
+  /* --brand-navy stays #004299 for filled bars; use --brand-aqua for text/links on dark */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion-base: 0ms;
+  }
+}

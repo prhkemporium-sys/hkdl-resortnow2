@@ -357,11 +357,11 @@ import { pressPop, springIn } from '../../utils/motion';
     :host {
       display: block;
       background:
-        radial-gradient(circle at top left, rgba(255, 204, 128, 0.3), transparent 55%),
-        radial-gradient(circle at bottom right, rgba(179, 157, 219, 0.25), transparent 55%),
-        #f3f4fb;
+        radial-gradient(circle at top left, rgba(212, 175, 55, 0.16), transparent 55%),
+        radial-gradient(circle at bottom right, rgba(1, 169, 208, 0.16), transparent 55%),
+        var(--surface-warm, #F5F2EB);
       min-height: 100vh;
-      color: #1f2933;
+      color: var(--ink, #00213C);
     }
 
     .page-shell {
@@ -446,7 +446,7 @@ import { pressPop, springIn } from '../../utils/motion';
       font-weight: 800;
       letter-spacing: 0.01em;
       margin: 0 0 var(--space-1);
-      color: #111827;
+      color: var(--ink, #00213C);
     }
 
     .subtitle {
@@ -554,7 +554,7 @@ import { pressPop, springIn } from '../../utils/motion';
     }
 
     .date-selector::-webkit-scrollbar-thumb {
-      background: #cbd5f5;
+      background: #92CACB;
       border-radius: 999px;
     }
 
@@ -563,8 +563,8 @@ import { pressPop, springIn } from '../../utils/motion';
       min-width: 74px;
       border-radius: 999px;
       border: 1px solid #e5e7eb;
-      background: linear-gradient(135deg, #ffffff, #f5f5ff);
-      color: #111827;
+      background: linear-gradient(135deg, #ffffff, #E8F7FF);
+      color: var(--ink, #00213C);
       padding: 8px 10px;
       cursor: pointer;
       display: flex;
@@ -584,10 +584,10 @@ import { pressPop, springIn } from '../../utils/motion';
     }
 
     .date-chip.active {
-      background: linear-gradient(135deg, #3b82f6, #ec4899);
+      background: #004299;
       border-color: transparent;
       color: #ffffff;
-      box-shadow: 0 10px 25px rgba(59, 130, 246, 0.55);
+      box-shadow: 0 10px 25px rgb(0 66 153 / 0.28);
       transform: translateY(-1px);
     }
 
@@ -757,7 +757,7 @@ import { pressPop, springIn } from '../../utils/motion';
       margin: 0;
       font-size: 1.2rem;
       font-weight: 600;
-      color: #111827;
+      color: var(--ink, #00213C);
     }
 
     .state-card p {
@@ -814,7 +814,7 @@ import { pressPop, springIn } from '../../utils/motion';
       margin: 2px 0 0;
       font-size: 1.25rem;
       font-weight: 650;
-      color: #111827;
+      color: var(--ink, #00213C);
     }
 
     .day-header-count {
@@ -823,9 +823,9 @@ import { pressPop, springIn } from '../../utils/motion';
       font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.12em;
-      border: 1px solid #c4b5fd;
-      color: #4c1d95;
-      background: #f5f3ff;
+      border: 1px solid #92CACB;
+      color: #004299;
+      background: #E8F7FF;
       white-space: nowrap;
     }
 
@@ -862,7 +862,7 @@ import { pressPop, springIn } from '../../utils/motion';
         0 0 0 1px rgba(229, 231, 235, 0.9);
       overflow: hidden;
       isolation: isolate;
-      color: #111827;
+      color: var(--ink, #00213C);
       background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.9), #f9fafb);
       // Visible by default; springIn() (if present) reseeds the mount state at runtime.
       // Not relying on CSS-hidden state means Motion One failures never leave cards invisible.
@@ -981,7 +981,7 @@ import { pressPop, springIn } from '../../utils/motion';
       font-weight: 650;
       letter-spacing: 0.005em;
       line-height: 1.25;
-      color: #111827;
+      color: var(--ink, #00213C);
     }
 
     .show-description {
@@ -1044,7 +1044,7 @@ import { pressPop, springIn } from '../../utils/motion';
     .meta-value {
       font-size: 0.74rem;
       font-weight: 600;
-      color: #111827;
+      color: var(--ink, #00213C);
     }
 
     /* PLANNER VIEW (時刻順) */
@@ -1165,7 +1165,7 @@ import { pressPop, springIn } from '../../utils/motion';
       font-size: 22px;
       width: 22px;
       height: 22px;
-      color: var(--color-primary, #690e7f);
+      color: var(--color-primary, #004299);
       filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.18));
       animation: planner-arrow-nudge 1.4s ease-in-out infinite;
     }
@@ -1200,7 +1200,7 @@ import { pressPop, springIn } from '../../utils/motion';
     }
 
     .planner-event-time {
-      color: #111827;
+      color: var(--ink, #00213C);
       font-weight: 700;
     }
 
@@ -1213,7 +1213,7 @@ import { pressPop, springIn } from '../../utils/motion';
       font-family: var(--font-family-heading);
       font-size: 0.78rem;
       font-weight: 600;
-      color: #111827;
+      color: var(--ink, #00213C);
       line-height: 1.25;
       overflow: hidden;
       display: -webkit-box;
@@ -1309,11 +1309,11 @@ import { pressPop, springIn } from '../../utils/motion';
       border-radius: 18px;
       background:
         radial-gradient(circle at 10% 12%, rgba(255, 246, 199, 0.55), transparent 50%),
-        radial-gradient(circle at 90% 85%, rgba(184, 163, 255, 0.35), transparent 55%),
-        linear-gradient(180deg, #f7f0ff 0%, #edf5ff 55%, #fff6df 100%);
+        radial-gradient(circle at 90% 85%, rgba(79, 192, 208, 0.28), transparent 55%),
+        linear-gradient(180deg, #E8F7FF 0%, #F5FCFF 55%, #F5F2EB 100%);
       box-shadow:
         0 10px 30px rgba(15, 23, 42, 0.14),
-        inset 0 0 0 1px rgba(122, 81, 190, 0.22);
+        inset 0 0 0 1px rgb(0 66 153 / 0.16);
     }
 
     .schedule-matrix {
@@ -1334,8 +1334,8 @@ import { pressPop, springIn } from '../../utils/motion';
       width: 26%;
       padding: 8px 6px;
       border-radius: 10px;
-      background: linear-gradient(180deg, #ffffff 0%, #eee7ff 100%);
-      border: 1px solid rgba(146, 106, 205, 0.27);
+      background: linear-gradient(180deg, #ffffff 0%, #E8F7FF 100%);
+      border: 1px solid rgb(0 66 153 / 0.18);
       box-shadow:
         0 3px 8px rgba(57, 39, 107, 0.1),
         inset 0 1px 0 rgba(255, 255, 255, 0.9);
@@ -1345,7 +1345,7 @@ import { pressPop, springIn } from '../../utils/motion';
     .col-show-title {
       font-size: 0.78rem;
       font-weight: 700;
-      color: #4b347e;
+      color: #004299;
       margin-bottom: 2px;
     }
 
@@ -1359,8 +1359,8 @@ import { pressPop, springIn } from '../../utils/motion';
       width: 10.5%;
       padding: 8px 2px;
       border-radius: 10px;
-      border: 1px solid rgba(146, 106, 205, 0.27);
-      background: linear-gradient(180deg, #ffffff 0%, #eee7ff 100%);
+      border: 1px solid rgb(0 66 153 / 0.18);
+      background: linear-gradient(180deg, #ffffff 0%, #E8F7FF 100%);
       box-shadow:
         0 3px 8px rgba(57, 39, 107, 0.1),
         inset 0 1px 0 rgba(255, 255, 255, 0.9);
@@ -1389,7 +1389,7 @@ import { pressPop, springIn } from '../../utils/motion';
       display: block;
       font-size: 0.78rem;
       font-weight: 700;
-      color: #4b347e;
+      color: #004299;
     }
 
     .th-hours {
@@ -1405,11 +1405,11 @@ import { pressPop, springIn } from '../../utils/motion';
       height: 80px;
       padding: 6px 8px;
       border-top: 1px solid rgba(255, 255, 255, 0.95);
-      border-right: 1px solid rgba(111, 75, 175, 0.16);
-      border-bottom: 1px solid rgba(111, 75, 175, 0.16);
-      border-left: 5px solid #6c5ce7;
+      border-right: 1px solid rgb(0 66 153 / 0.12);
+      border-bottom: 1px solid rgb(0 66 153 / 0.12);
+      border-left: 5px solid #004299;
       border-radius: 10px;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(252, 249, 255, 0.92) 100%);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(232, 247, 255, 0.92) 100%);
       box-shadow:
         0 4px 9px rgba(51, 34, 96, 0.1),
         inset 0 1px 0 rgba(255, 255, 255, 0.92);
@@ -1444,19 +1444,19 @@ import { pressPop, springIn } from '../../utils/motion';
     .schedule-matrix .cell-time {
       height: 80px;
       padding: 4px 2px;
-      border: 1px dashed rgba(103, 74, 159, 0.18);
+      border: 1px dashed rgb(0 66 153 / 0.16);
       border-radius: 10px;
       background: rgba(255, 255, 255, 0.34);
-      color: #a49bb5;
+      color: #5A6B7A;
       font-size: 0.78rem;
       font-weight: 700;
       text-align: center;
     }
 
     .schedule-matrix .cell-time.has-time {
-      color: #413263;
-      border: 1px solid rgba(141, 102, 202, 0.22);
-      background: linear-gradient(180deg, #ffffff 0%, #f8f4ff 100%);
+      color: #00213C;
+      border: 1px solid rgb(0 66 153 / 0.16);
+      background: linear-gradient(180deg, #ffffff 0%, #E8F7FF 100%);
       box-shadow:
         0 3px 7px rgba(52, 34, 98, 0.09),
         inset 0 1px 0 rgba(255, 255, 255, 0.95);
@@ -1661,9 +1661,9 @@ import { pressPop, springIn } from '../../utils/motion';
       align-items: center;
       gap: 8px;
       box-shadow:
-        0 12px 26px rgba(59, 130, 246, 0.35),
+        0 12px 26px rgb(0 66 153 / 0.28),
         0 0 0 1px rgba(209, 213, 219, 0.9);
-      background: linear-gradient(135deg, #3b82f6, #ec4899);
+      background: #004299 !important;
       color: #ffffff !important;
       text-transform: none;
     }
@@ -2290,7 +2290,7 @@ export class ShowComponent implements OnInit, OnDestroy, AfterViewInit {
 
     const rows = titles.map(title => ({
       title,
-      color: this.showColors[title] || '#6c5ce7',
+      color: this.showColors[title] || '#004299',
       duration: this.showDurations[title] || 0,
       cells: perShowPerDay.get(title)!
     }));

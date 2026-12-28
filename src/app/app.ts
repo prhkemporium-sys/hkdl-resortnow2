@@ -520,7 +520,7 @@ export class DataService {
       border-radius: var(--radius-lg) var(--radius-lg) 0 0;
 
       &.mtr-accent {
-        background: linear-gradient(90deg, #690e7f, #9B4FB8);
+        background: linear-gradient(90deg, #004299, #0085BE);
       }
 
       &.bus-accent {
@@ -528,7 +528,7 @@ export class DataService {
       }
 
       &.interchange-accent {
-        background: linear-gradient(90deg, #8B5CF6, #A569BD);
+        background: linear-gradient(90deg, #01A9D0, #4FC0D0);
       }
     }
 
@@ -540,7 +540,7 @@ export class DataService {
       border-radius: 50%;
 
       &.mtr-bg {
-        background: linear-gradient(135deg, #690e7f, #7D3C98);
+        background: linear-gradient(135deg, #004299, #003C92);
       }
 
       &.bus-bg {
@@ -548,7 +548,8 @@ export class DataService {
       }
 
       &.link-bg {
-        background: linear-gradient(135deg, #8B5CF6, #A569BD);
+        background: #4FC0D0;
+        color: #00213C;
       }
     }
 
@@ -629,7 +630,7 @@ export class DataService {
       font-family: var(--font-family-heading);
       font-size: var(--font-size-xl);
       font-weight: var(--font-weight-bold);
-      color: var(--color-accent);
+      color: var(--color-primary);
       display: flex;
       align-items: center;
       gap: var(--space-1);
@@ -705,7 +706,7 @@ export class DataService {
       font-family: var(--font-family-heading);
       font-weight: var(--font-weight-bold);
       font-size: var(--font-size-base);
-      color: var(--color-accent);
+      color: var(--color-primary);
       flex-shrink: 0;
     }
 
@@ -1566,7 +1567,7 @@ export class TransportComponent implements OnInit, OnDestroy {
           top: -8px;
           right: -8px;
           background: var(--color-accent);
-          color: var(--color-text-primary);
+          color: #00213C;
           font-family: var(--font-family-heading);
           font-size: var(--font-size-xs);
           font-weight: var(--font-weight-bold);
@@ -1847,6 +1848,7 @@ export class WeatherComponent implements OnInit, OnDestroy {
   template: `
     <mat-toolbar class="header">
       <div class="brand">
+        <img class="brand-logo" src="emporium-logo-v3.png" alt="Emporium" width="72" height="39">
         <span class="app-title">HKDL ResortNow</span>
         <span class="app-author">by Emporium</span>
       </div>
@@ -1891,18 +1893,24 @@ export class WeatherComponent implements OnInit, OnDestroy {
       display: flex; align-items: center; gap: 8px;
       padding: 0 12px;
       min-height: 52px;
-      background: color-mix(in oklab, var(--color-primary) 55%, transparent);
+      background: var(--brand-navy);
       backdrop-filter: blur(20px) saturate(180%);
       -webkit-backdrop-filter: blur(20px) saturate(180%);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow: 0 6px 24px rgba(105, 14, 127, 0.18);
+      border-bottom: 2px solid var(--brand-gold);
+      box-shadow: 0 6px 24px rgb(0 66 153 / 0.22);
       color: #fff;
     }
     .brand {
       display: flex;
-      align-items: baseline;
-      gap: 6px;
+      align-items: center;
+      gap: 8px;
       min-width: 0;
+    }
+    .brand-logo {
+      height: 32px;
+      width: auto;
+      display: block;
+      flex-shrink: 0;
     }
     .app-title {
       font-family: var(--font-family-heading);
@@ -1947,6 +1955,8 @@ export class WeatherComponent implements OnInit, OnDestroy {
     }
     @media (max-width: 480px) {
       .header { padding: 0 10px; min-height: 48px; gap: 6px; }
+      .brand { gap: 6px; }
+      .brand-logo { height: 26px; }
       .app-title { font-size: 13px; }
       .app-author { font-size: 9px; }
       .return-label { display: none; }
@@ -1960,7 +1970,7 @@ export class WeatherComponent implements OnInit, OnDestroy {
     .content {
       flex: 1;
       overflow-y: auto;
-      background: #FAFAFA;
+      background: var(--surface-warm, var(--color-background));
       // Scroll-edge fade under the sticky header (§12 — no hard divider)
       mask-image: linear-gradient(to bottom, transparent 0, black 20px, black calc(100% - 20px), transparent);
       -webkit-mask-image: linear-gradient(to bottom, transparent 0, black 20px, black calc(100% - 20px), transparent);
