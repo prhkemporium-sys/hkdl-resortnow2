@@ -1,12 +1,13 @@
 // ============================================
 // HKDL Resort Now - Global Styles
-// Disney-themed Material Design
+// Emporium-themed Material Design
 // ============================================
 
 @use '@angular/material' as mat;
 @use 'styles/design-tokens' as tokens;
 
 // Import design system
+@import 'styles/emporium-tokens';
 @import 'styles/css-variables';
 @import 'styles/typography';
 @import 'styles/animations';
@@ -15,27 +16,28 @@
 // MATERIAL THEME CUSTOMIZATION
 // ============================================
 
-// Define custom Disney color palettes
-$disney-purple-palette: (
+// Emporium navy / blue / cyan palette. Tone 40 is brand navy so filled
+// Material surfaces keep white text at AAA contrast.
+$emporium-navy-palette: (
   0: #000000,
-  10: #1F0527,
-  20: #35083F,
-  25: #420A4E,
-  30: #4F0C5D,
-  35: #5C0D6B,
-  40: #690e7f,        // Main HK Disney Purple - used for primary surfaces
-  50: #7D3C98,
-  60: #9B4FB8,
-  70: #A569BD,
-  80: #C39BD3,
-  90: #EBDEF0,
-  95: #F5EEF8,
-  98: #FCF9FD,
-  99: #FEFBFF,
+  10: #001428,
+  20: #00213C,
+  25: #002A4D,
+  30: #00356A,
+  35: #003C92,
+  40: #004299,
+  50: #0085BE,
+  60: #01A9D0,
+  70: #4FC0D0,
+  80: #92CACB,
+  90: #E8F7FF,
+  95: #F5FCFF,
+  98: #F8FDFF,
+  99: #FCFEFF,
   100: #ffffff,
 );
 
-$disney-gold-palette: (
+$emporium-gold-palette: (
   0: #000000,
   10: #251a00,
   20: #3f2e00,
@@ -43,23 +45,23 @@ $disney-gold-palette: (
   30: #5a4300,
   35: #684e00,
   40: #775a00,
-  50: tokens.$disney-gold,
-  60: #ffdb80,
-  70: #ffe49a,
-  80: #ffedb3,
-  90: #fff5cc,
-  95: #fffae6,
-  98: #fffcf5,
-  99: #fffefb,
+  50: tokens.$emporium-gold,
+  60: #E1C66F,
+  70: #ead48a,
+  80: #f0e0a8,
+  90: #f7ecc8,
+  95: #fbf5e0,
+  98: #fdfaf0,
+  99: #fefdf8,
   100: #ffffff,
 );
 
-// Configure Material theme with Disney colors
+// Configure Material theme with Emporium colors
 html {
   @include mat.theme((
     color: (
-      primary: $disney-purple-palette,
-      tertiary: $disney-gold-palette,
+      primary: $emporium-navy-palette,
+      tertiary: $emporium-gold-palette,
       theme-type: light,
     ),
     typography: (
@@ -74,8 +76,8 @@ html {
 [data-theme='dark'] {
   @include mat.theme((
     color: (
-      primary: $disney-purple-palette,
-      tertiary: $disney-gold-palette,
+      primary: $emporium-navy-palette,
+      tertiary: $emporium-gold-palette,
       theme-type: dark,
     ),
     typography: (
@@ -172,6 +174,59 @@ body {
     color: #e5e7eb !important;
     border-color: rgba(255, 255, 255, 0.08) !important;
   }
+  .date-chip.active {
+    background: #004299 !important;
+    color: #ffffff !important;
+    border-color: transparent !important;
+  }
+
+  .refresh-btn {
+    background: #004299 !important;
+    color: #ffffff !important;
+  }
+
+  app-show {
+    background: var(--color-background) !important;
+  }
+
+  .table-scroll {
+    background: #1E1E1E !important;
+    box-shadow: inset 0 0 0 1px #2D3748 !important;
+  }
+  .schedule-matrix th.col-show-name,
+  .schedule-matrix th.col-day {
+    background: #23232b !important;
+    border-color: #2D3748 !important;
+  }
+  .col-show-title,
+  .th-date,
+  .show-title-text {
+    color: #E2E8F0 !important;
+  }
+  .th-hours,
+  .col-show-sub {
+    color: #E1C66F !important;
+  }
+  .schedule-matrix .cell-show-name {
+    background: #23232b !important;
+    color: #E2E8F0 !important;
+    border-color: #2D3748 !important;
+    border-left-color: #4FC0D0 !important;
+  }
+  .schedule-matrix .cell-time {
+    background: rgba(255, 255, 255, 0.04) !important;
+    color: #A0AEC0 !important;
+    border-color: #2D3748 !important;
+  }
+  .schedule-matrix .cell-time.has-time {
+    background: #23232b !important;
+    color: #E2E8F0 !important;
+  }
+  .day-header-count {
+    background: color-mix(in srgb, #01A9D0 18%, #1E1E1E) !important;
+    border-color: #4FC0D0 !important;
+    color: #E2E8F0 !important;
+  }
 
   // Weather page (info panels + forecast)
   .info-panel {
@@ -215,7 +270,7 @@ body {
     .notice-icon { color: #fbbf24 !important; }
   }
 
-  // Header stays translucent-purple; just keep icons crisp
+  // Header stays navy; keep icons crisp
   .header { box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4); }
 }
 
@@ -225,7 +280,7 @@ body {
 
 // Focus visible styles
 :focus-visible {
-  outline: 3px solid var(--color-primary);
+  outline: 3px solid var(--focus-ring, var(--brand-navy));
   outline-offset: 2px;
   border-radius: var(--radius-sm);
 }
@@ -235,7 +290,7 @@ body {
   position: absolute;
   top: -40px;
   left: 0;
-  background: var(--color-primary);
+  background: var(--brand-navy);
   color: white;
   padding: var(--space-2);
   text-decoration: none;
@@ -395,6 +450,15 @@ body {
 .mat-mdc-button-toggle-group {
   border-radius: 999px !important;
   overflow: hidden;
+}
+
+// Gold is an accent only. Keep labels dark so contrast stays readable.
+.mat-mdc-raised-button.mat-accent,
+.mat-mdc-unelevated-button.mat-accent,
+.mat-mdc-outlined-button.mat-accent {
+  --mdc-protected-button-label-text-color: var(--ink);
+  --mdc-filled-button-label-text-color: var(--ink);
+  --mdc-outlined-button-label-text-color: var(--ink);
 }
 
 .mat-mdc-button-toggle {

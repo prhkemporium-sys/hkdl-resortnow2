@@ -119,17 +119,17 @@
 // DARK MODE VARIABLES
 // --------------------------------------------
 [data-theme='dark'] {
-  // Colors - Primary (desaturated for dark mode)
+  // Colors - Primary (aqua for text/links on dark surfaces; navy remains for filled bars)
   --color-primary: #{tokens.$dark-primary};
-  --color-primary-light: #C39BD3;
-  --color-primary-dark: #7D3C98;
+  --color-primary-light: #{tokens.$emporium-cyan};
+  --color-primary-dark: #{tokens.$emporium-navy};
   --color-accent: #{tokens.$dark-accent};
-  --color-accent-light: #F5D685;
+  --color-accent-light: #{tokens.$emporium-gold};
 
-  // Colors - Transport (slightly desaturated)
-  --color-mtr: #8B5CF6;
+  // Colors - Transport (kept distinct on dark surfaces)
+  --color-mtr: #{tokens.$emporium-aqua};
   --color-bus: #ED974A;
-  --color-interchange: #A569BD;
+  --color-interchange: #{tokens.$emporium-cyan};
 
   // Colors - Status (desaturated)
   --color-success: #5DB560;

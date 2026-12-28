@@ -1,6 +1,6 @@
 // ============================================
 // HKDL Resort Now - Typography System
-// Disney-friendly fonts: Poppins + Inter
+// Emporium fonts: M PLUS Rounded 1c + Zen Kaku Gothic New
 // ============================================
 
 @use 'design-tokens' as tokens;
@@ -24,7 +24,7 @@ body {
 }
 
 // --------------------------------------------
-// HEADING STYLES (Poppins)
+// HEADING STYLES (M PLUS Rounded 1c)
 // --------------------------------------------
 h1, h2, h3, h4, h5, h6,
 .h1, .h2, .h3, .h4, .h5, .h6 {
@@ -89,7 +89,7 @@ h6, .h6 {
 }
 
 // --------------------------------------------
-// BODY TEXT STYLES (Inter)
+// BODY TEXT STYLES (Zen Kaku Gothic New)
 // --------------------------------------------
 p, .body {
   font-family: var(--font-family-body);
@@ -261,7 +261,7 @@ p, .body {
 // Focus visible (for keyboard navigation)
 a, button, [tabindex]:not([tabindex="-1"]) {
   &:focus-visible {
-    outline: 3px solid var(--color-primary);
+    outline: 3px solid var(--focus-ring, var(--color-primary));
     outline-offset: 2px;
     border-radius: var(--radius-sm);
   }

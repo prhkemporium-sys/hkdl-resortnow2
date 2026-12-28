@@ -1,51 +1,65 @@
 // ============================================
 // HKDL Resort Now - Design Tokens
-// Disney-themed Design System
+// Emporium shared palette and theme
 // ============================================
 
 // --------------------------------------------
-// 1. DISNEY BRAND COLORS
+// 1. EMPORIUM BRAND COLORS
 // --------------------------------------------
-$disney-hk-purple: #690e7f;
-$disney-diamond-blue: #BFF5FD;
-$disney-gold: #F3CC64;
-$disney-oxford-blue: #12194A;
+$emporium-navy: #004299;
+$emporium-navy-deep: #013589;
+$emporium-navy-mid: #003C92;
+$emporium-blue: #0085BE;
+$emporium-cyan: #01A9D0;
+$emporium-aqua: #4FC0D0;
+$emporium-aqua-soft: #92CACB;
+$emporium-gold: #D4AF37;
+$emporium-gold-light: #E1C66F;
+$emporium-ink: #00213C;
+$emporium-surface-warm: #F5F2EB;
+$emporium-surface-mist: #E8F7FF;
+
+// Legacy aliases kept so existing token names continue to resolve
+$disney-hk-purple: $emporium-navy;
+$disney-diamond-blue: $emporium-aqua-soft;
+$disney-gold: $emporium-gold;
+$disney-oxford-blue: $emporium-ink;
 
 // --------------------------------------------
 // 2. SEMANTIC COLORS (Light Mode)
 // --------------------------------------------
-$color-primary: $disney-hk-purple;
-$color-primary-light: #9B4FB8;
-$color-primary-dark: #4A0A5C;
+$color-primary: $emporium-navy;
+$color-primary-light: $emporium-blue;
+$color-primary-dark: $emporium-navy-deep;
 
-$color-accent: $disney-gold;
-$color-accent-light: #F9E6A8;
+$color-accent: $emporium-gold;
+$color-accent-light: $emporium-gold-light;
 
-// Transport Colors
-$color-mtr: $disney-hk-purple;
+// Transport Colors — distinct hues, no longer purple-led
+$color-mtr: $emporium-navy;
 $color-bus: #E65C00; // Warm Orange
-$color-interchange: #8B5CF6; // Lighter Purple
+$color-interchange: $emporium-cyan;
 
 // Status Colors
 $color-success: #4CAF50;
 $color-warning: #FF8C42;
 $color-error: #B12228; // Disney Red
-$color-info: $disney-diamond-blue;
+$color-info: $emporium-aqua-soft;
 
 // Neutral Colors
 $color-surface: #FFFFFF;
-$color-background: #FAFAFA;
-$color-text-primary: #1A1A1A;
-$color-text-secondary: #4A4A4A;
+$color-background: $emporium-surface-warm;
+$color-text-primary: $emporium-ink;
+$color-text-secondary: #5A6B7A;
 $color-text-disabled: #9E9E9E;
-$color-border: #E0E0E0;
-$color-divider: #F5F5F5;
+$color-border: #D0D0D0;
+$color-divider: #E0E0E0;
 
 // --------------------------------------------
 // 3. DARK MODE COLORS
 // --------------------------------------------
-$dark-primary: #A569BD;
-$dark-accent: #E6C557;
+$dark-primary: $emporium-aqua;
+$dark-accent: $emporium-gold-light;
 $dark-surface: #1E1E1E;
 $dark-background: #121212;
 $dark-text-primary: #E2E8F0;
@@ -56,16 +70,16 @@ $dark-divider: #1A202C;
 // --------------------------------------------
 // 4. GRADIENTS
 // --------------------------------------------
-$gradient-disney-blue: linear-gradient(135deg, $disney-hk-purple 0%, $disney-diamond-blue 100%);
-$gradient-disney-sunset: linear-gradient(135deg, #FF8C42 0%, $disney-gold 100%);
-$gradient-nighttime: linear-gradient(135deg, #2b1055 0%, #7597de 100%);
+$gradient-disney-blue: linear-gradient(135deg, $emporium-navy 0%, $emporium-cyan 100%);
+$gradient-disney-sunset: linear-gradient(135deg, #FF8C42 0%, $emporium-gold 100%);
+$gradient-nighttime: linear-gradient(135deg, $emporium-navy-deep 0%, $emporium-blue 100%);
 $gradient-daytime: linear-gradient(135deg, #f12711 0%, #f5af19 100%);
-$gradient-interactive: linear-gradient(135deg, #4FB3D4 0%, $disney-diamond-blue 100%);
+$gradient-interactive: linear-gradient(135deg, $emporium-blue 0%, $emporium-aqua 100%);
 
 // Weather Gradients
-$gradient-weather-sunny: linear-gradient(180deg, #FF8C42 0%, $disney-gold 100%);
+$gradient-weather-sunny: linear-gradient(180deg, #FF8C42 0%, $emporium-gold 100%);
 $gradient-weather-cloudy: linear-gradient(180deg, #718096 0%, #A0AEC0 100%);
-$gradient-weather-rainy: linear-gradient(180deg, #4FB3D4 0%, $disney-hk-purple 100%);
+$gradient-weather-rainy: linear-gradient(180deg, #4FB3D4 0%, $emporium-navy 100%);
 $gradient-weather-default: linear-gradient(180deg, #4facfe 0%, #00f2fe 100%);
 
 // --------------------------------------------
@@ -94,10 +108,10 @@ $radius-full: 9999px;
 // --------------------------------------------
 // 7. SHADOWS
 // --------------------------------------------
-$shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
-$shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
-$shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
-$shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.15);
+$shadow-sm: 0 1px 3px rgb(0 66 153 / 0.08);
+$shadow-md: 0 8px 24px rgb(0 66 153 / 0.08);
+$shadow-lg: 0 10px 24px rgb(0 66 153 / 0.12);
+$shadow-xl: 0 20px 28px rgb(0 33 60 / 0.14);
 
 // Dark mode shadows (lighter)
 $shadow-sm-dark: 0 1px 3px rgba(0, 0, 0, 0.3);
@@ -138,10 +152,10 @@ $z-tooltip: 700;
 // --------------------------------------------
 // 11. TYPOGRAPHY SCALE
 // --------------------------------------------
-// SF-first system stack (Apple-style typography, no web font download).
+// Emporium shared fonts, matching Play House.
 $font-family-system: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
-$font-family-heading: $font-family-system;
-$font-family-body: $font-family-system;
+$font-family-heading: 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', 'Zen Kaku Gothic New', 'Hiragino Sans', sans-serif;
+$font-family-body: 'Zen Kaku Gothic New', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', system-ui, sans-serif;
 
 $font-size-xs: 0.75rem;    // 12px
 $font-size-sm: 0.875rem;   // 14px
